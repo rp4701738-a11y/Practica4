@@ -11,6 +11,7 @@
         <li><p href="misAnuncios.php"><span>Letra grande</span></p></li>
         <li><p href="pedirfolleto.php"><span>Mayor contraste</span></p></li>
         <li><p href="mensajes.php"><span>Mayor contraste y Letra grande</span></p></li>
+        <a href="elegir.php"><button>Elegir</button></a>
     </ul>
 </body>
 </html>

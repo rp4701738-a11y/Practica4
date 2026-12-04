@@ -64,28 +64,35 @@ try {
 }
 
 if ($_SERVER["REQUEST_METHOD"] === "POST" && !isset($_POST["actualizar_estilos"]) && $errorPregunta === "") {
+
     $textoPregunta = trim((string)($_POST["textarea1"] ?? ""));
     $tipoPreguntaId = trim((string)($_POST["tipo-pregunta"] ?? ""));
     $idTipoInt = filter_var($tipoPreguntaId, FILTER_VALIDATE_INT);
 
     if ($idTipoInt === false || !isset($mapaTipos[$idTipoInt])) {
+
         $errorPregunta = "Debes seleccionar un tipo de mensaje válido.";
+
     } elseif ($textoPregunta === "") {
+
         $errorPregunta = "Debes escribir el texto de tu mensaje.";
+
     } elseif (mb_strlen($textoPregunta, 'UTF-8') > 4000) {
+
         $errorPregunta = "El mensaje no puede superar los 4000 caracteres.";
+
     } else {
-        $mensajeEnviado = true;
-        $tipoPreguntaNombre = $mapaTipos[$idTipoInt];
-        $_SESSION["ultima_pregunta_ok"] = [
+
+        $_SESSION["pregunta_pendiente"] = [
+            "id_anuncio" => $idAnuncio,
             "texto" => $textoPregunta,
-            "tipo" => $tipoPreguntaNombre
+            "id_tipo" => $idTipoInt,
+            "tipo" => $mapaTipos[$idTipoInt]
         ];
+
+        header("Location: respuestaMensaje.php");
+        exit;
     }
-} elseif (isset($_GET["enviado"]) && isset($_SESSION["ultima_pregunta_ok"]) && $_SERVER["REQUEST_METHOD"] === "GET") {
-    $mensajeEnviado = true;
-    $textoPregunta = $_SESSION["ultima_pregunta_ok"]["texto"];
-    $tipoPreguntaNombre = $_SESSION["ultima_pregunta_ok"]["tipo"];
 }
 
 session_write_close();
