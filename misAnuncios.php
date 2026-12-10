@@ -103,6 +103,18 @@ function ReadData()
                 </a>
             </p>
 
+            <p>
+                <a href="modificarAnuncio.php?id=<?= (int)$anuncio['IdAnuncio'] ?>">
+                    Modificar anuncio
+                </a>
+            </p>
+
+            <p>
+                <a href="eliminarAnuncio.php?id=<?= (int)$anuncio['IdAnuncio'] ?>">
+                    Eliminar anuncio
+                </a>
+            </p>
+
         </section>
 
         <hr>

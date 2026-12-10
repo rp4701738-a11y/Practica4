@@ -54,6 +54,7 @@ session_write_close();
 
     <ul class="boton">
         <li><a href="misDatos.php"><span>Mis datos</span></a></li>
+        <li><a href="darmeDeBaja.php"><span>Darme de baja</span></a></li>
         <li><a href="crearAnuncio.php"><span>Crear anuncio</span></a></li>
         <li><a href="misAnuncios.php"><span>Mis anuncios</span></a></li>
         <li><a href="pedirfolleto.php"><span>Diseñar folleto publicitario</span></a></li>

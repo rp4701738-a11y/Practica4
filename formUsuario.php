@@ -1,6 +1,14 @@
 <?php
 $actionEsc = htmlspecialchars((string)$actionFormulario, ENT_QUOTES, 'UTF-8');
 $botonEsc = htmlspecialchars((string)$textoBoton, ENT_QUOTES, 'UTF-8');
+$esModificar = (isset($modoFormulario) && $modoFormulario === 'modificar');
+
+$valUsername = htmlspecialchars((string)($datosFormulario['username'] ?? ''), ENT_QUOTES, 'UTF-8');
+$valEmail = htmlspecialchars((string)($datosFormulario['email'] ?? ''), ENT_QUOTES, 'UTF-8');
+$valSexo = (string)($datosFormulario['sexo'] ?? '');
+$valFecha = htmlspecialchars((string)($datosFormulario['fechaNacimiento'] ?? ''), ENT_QUOTES, 'UTF-8');
+$valCiudad = htmlspecialchars((string)($datosFormulario['ciudad'] ?? ''), ENT_QUOTES, 'UTF-8');
+$valPais = (string)($datosFormulario['pais'] ?? '');
 ?>
 
 <form id="signupForm"
@@ -9,67 +17,72 @@ $botonEsc = htmlspecialchars((string)$textoBoton, ENT_QUOTES, 'UTF-8');
       enctype="multipart/form-data"
       novalidate>
 
-    <label>
+    <label for="username">
         Nombre de usuario:
-        <input type="text" id="username" name="username">
+        <input type="text" id="username" name="username" value="<?= $valUsername ?>">
     </label>
     <span id="err-username" class="error-msg"></span>
 
     <br><br>
 
-    <label>
-        Contraseña:
-        <input type="password" id="password" name="password">
+    <label for="password">
+        <?= $esModificar ? 'Nueva contraseña (dejar vacío para no cambiar):' : 'Contraseña:' ?>
+        <input type="password" id="password" name="password" value="">
     </label>
     <span id="err-password" class="error-msg"></span>
 
     <br><br>
 
-    <label>
-        Repita la contraseña:
-        <input type="password" id="repeatPassword" name="repeatPassword">
+    <label for="repeatPassword">
+        <?= $esModificar ? 'Repetir nueva contraseña:' : 'Repita la contraseña:' ?>
+        <input type="password" id="repeatPassword" name="repeatPassword" value="">
     </label>
     <span id="err-repeatPassword" class="error-msg"></span>
 
     <br><br>
 
-    <label>
+    <label for="email">
         Email:
-        <input type="text" id="email" name="email">
+        <input type="text" id="email" name="email" value="<?= $valEmail ?>">
     </label>
     <span id="err-email" class="error-msg"></span>
 
     <br><br>
 
-    <label>
+    <label for="sexo">
         Sexo:
-        <input type="text" id="sexo" name="sexo">
+        <select id="sexo" name="sexo">
+            <option value="">-- Selecciona una opción --</option>
+            <option value="Hombre" <?= (strcasecmp($valSexo, 'Hombre') === 0 || $valSexo === '0') ? 'selected' : '' ?>>Hombre</option>
+            <option value="Mujer" <?= (strcasecmp($valSexo, 'Mujer') === 0 || $valSexo === '1') ? 'selected' : '' ?>>Mujer</option>
+            <option value="Otro" <?= (strcasecmp($valSexo, 'Otro') === 0 || $valSexo === '2') ? 'selected' : '' ?>>Otro</option>
+        </select>
     </label>
     <span id="err-sexo" class="error-msg"></span>
 
     <br><br>
 
-    <label>
-        Fecha de nacimiento:
-        <input type="text" id="fechaNacimiento" name="fechaNacimiento">
+    <label for="fechaNacimiento">
+        Fecha de nacimiento (AAAA-MM-DD):
+        <input type="text" id="fechaNacimiento" name="fechaNacimiento" placeholder="AAAA-MM-DD" value="<?= $valFecha ?>">
     </label>
     <span id="err-fechaNacimiento" class="error-msg"></span>
 
     <br><br>
 
-    <label>
+    <label for="ciudad">
         Ciudad de residencia:
-        <input type="text" id="ciudad" name="ciudad">
+        <input type="text" id="ciudad" name="ciudad" value="<?= $valCiudad ?>">
     </label>
 
     <br><br>
 
-    <label>
+    <label for="pais">
         País de residencia:
         <?php
         renderSelectPaises(
             $paises,
-            '',
+            $valPais,
             '-- Selecciona un país --',
             'pais',
             'pais'
@@ -79,12 +92,21 @@ $botonEsc = htmlspecialchars((string)$textoBoton, ENT_QUOTES, 'UTF-8');
 
     <br><br>
 
-    <label id="foto">
+    <label id="foto" for="fotoFile">
         Foto:
         <input type="file" id="fotoFile" name="fotoFile">
     </label>
 
     <br><br>
+
+    <?php if ($esModificar): ?>
+        <hr>
+        <label for="currentPassword">
+            Contraseña actual (obligatoria para confirmar cambios):
+            <input type="password" id="currentPassword" name="currentPassword" value="">
+        </label>
+        <br><br>
+    <?php endif; ?>
 
     <input type="submit" value="<?= $botonEsc ?>">
 
