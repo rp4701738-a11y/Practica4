@@ -292,7 +292,6 @@ if (!$resultado || !$resultado1 || !$resultado2) {
 
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
 
     <meta charset="UTF-8">
@@ -383,6 +382,7 @@ if (!$resultado || !$resultado1 || !$resultado2) {
                 <?php } ?>
 
             </select>
+            <span class="asterisco">*</span>
 
         </label>
 
@@ -414,7 +414,7 @@ if (!$resultado || !$resultado1 || !$resultado2) {
                 <?php } ?>
 
             </select>
-
+            <span class="asterisco">*</span>
         </label>
 
         <br><br>
@@ -432,7 +432,7 @@ if (!$resultado || !$resultado1 || !$resultado2) {
                 value="<?= htmlspecialchars($titulo) ?>"
                 required
             >
-
+            <span class="asterisco">*</span>
         </label>
 
         <br><br>
@@ -451,7 +451,7 @@ if (!$resultado || !$resultado1 || !$resultado2) {
                 value="<?= htmlspecialchars((string)$precio) ?>"
                 required
             >
-
+            <span class="asterisco">*</span>
         </label>
 
         <br><br>
@@ -511,7 +511,7 @@ if (!$resultado || !$resultado1 || !$resultado2) {
                 <?php } ?>
 
             </select>
-
+            <span class="asterisco">*</span>
         </label>
 
         <br><br>
@@ -546,7 +546,7 @@ if (!$resultado || !$resultado1 || !$resultado2) {
                 value="<?= htmlspecialchars($alternativo) ?>"
                 required
             >
-
+            <span class="asterisco">*</span>
         </label>
 
         <br><br>

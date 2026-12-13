@@ -109,6 +109,13 @@ function cal3($m, $i)
 
     <link rel="stylesheet"
           href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        .asterisco {
+            color: red;
+            font-weight: bold;
+        }
+    </style>
 </head>
 
 <body>
@@ -285,6 +292,7 @@ function cal3($m, $i)
             Nombre y apellido:
             <input type="text" name="nombre"
                    maxlength="200" required>
+            <span class="asterisco">*</span>
         </label>
 
         <br>
@@ -293,6 +301,7 @@ function cal3($m, $i)
             Email:
             <input type="email" name="email"
                    maxlength="254" required>
+            <span class="asterisco">*</span>
         </label>
 
         <br>
@@ -311,6 +320,7 @@ function cal3($m, $i)
         <label>
             Calle:
             <input type="text" name="calle" required>
+            <span class="asterisco">*</span>
         </label>
 
         <br>
@@ -318,6 +328,7 @@ function cal3($m, $i)
         <label>
             Número:
             <input type="text" name="numero" required>
+            <span class="asterisco">*</span>
         </label>
 
         <br>
@@ -325,6 +336,7 @@ function cal3($m, $i)
         <label>
             Piso:
             <input type="text" name="piso" required>
+            <span class="asterisco">*</span>
         </label>
 
         <br>
@@ -332,6 +344,7 @@ function cal3($m, $i)
         <label>
             Puerta:
             <input type="text" name="puerta" required>
+            <span class="asterisco">*</span>
         </label>
 
         <br>
@@ -339,6 +352,7 @@ function cal3($m, $i)
         <label>
             Código postal:
             <input type="text" name="codigo_postal" required>
+            <span class="asterisco">*</span>
         </label>
 
         <br>
@@ -346,6 +360,7 @@ function cal3($m, $i)
         <label>
             Localidad:
             <input type="text" name="localidad" required>
+            <span class="asterisco">*</span>
         </label>
 
         <br>
@@ -353,6 +368,7 @@ function cal3($m, $i)
         <label>
             Provincia:
             <input type="text" name="provincia" required>
+            <span class="asterisco">*</span>
         </label>
 
         <br>
@@ -360,6 +376,7 @@ function cal3($m, $i)
         <label>
             País:
             <input type="text" name="pais" required>
+            <span class="asterisco">*</span>
         </label>
 
         <br><br>
@@ -368,6 +385,7 @@ function cal3($m, $i)
             Color de la portada:
             <input type="color" name="color_portada"
                    value="#000000" required>
+            <span class="asterisco">*</span>
         </label>
 
         <br>
@@ -376,6 +394,7 @@ function cal3($m, $i)
             Número de copias:
             <input type="number" name="copias"
                    value="1" min="1" max="99" required>
+            <span class="asterisco">*</span>
         </label>
 
         <br>
@@ -384,6 +403,7 @@ function cal3($m, $i)
             Número de páginas:
             <input type="number" name="paginas"
                    value="17" min="1" max="17" required>
+            <span class="asterisco">*</span>
         </label>
 
         <br>
@@ -394,6 +414,7 @@ function cal3($m, $i)
                    step="150" value="150"
                    min="150" max="900" required>
             DPI
+            <span class="asterisco">*</span>
         </label>
 
         <br><br>
@@ -417,6 +438,7 @@ function cal3($m, $i)
             <?php endforeach; ?>
 
         </select>
+        <span class="asterisco">*</span>
 
         <br><br>
 
@@ -466,6 +488,7 @@ function cal3($m, $i)
         <br><br>
 
         <input type="submit" value="Enviar">
+
 
     </form>
 

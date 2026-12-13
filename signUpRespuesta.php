@@ -1,3 +1,4 @@
+
 <?php
 require_once "permitidos.php";
 require_once "conexion.php";
@@ -8,7 +9,9 @@ if ($_SERVER["REQUEST_METHOD"] !== "POST") {
     exit();
 }
 
-// RECIBIR LOS DATOS DEL FORMULARIO.
+// =====================================================
+// RECIBIR LOS DATOS DEL FORMULARIO
+// =====================================================
 
 $username = trim($_POST["username"] ?? "");
 $password = $_POST["password"] ?? "";
@@ -21,16 +24,18 @@ $pais = trim($_POST["pais"] ?? "");
 
 $foto = $_FILES["fotoFile"] ?? null;
 
-// VALIDAR LOS DATOS.
+// =====================================================
+// VALIDAR LOS DATOS
+// =====================================================
 
 $errores = [];
 
 // Nombre de usuario.
 if ($username === "") {
     $errores[] = "El nombre de usuario es obligatorio.";
-}else if (!preg_match('/^[A-Za-z0-9]+$/', $username)) {
+} else if (!preg_match('/^[A-Za-z0-9]+$/', $username)) {
     $errores[] = "El nombre de usuario solo puede contener letras inglesas y números.";
-}else if (strlen($username) < 3 || strlen($username) > 15) {
+} else if (strlen($username) < 3 || strlen($username) > 15) {
     $errores[] = "El nombre de usuario debe tener entre 3 y 15 caracteres.";
 } else if (!preg_match('/^[A-Za-z][A-Za-z0-9]*$/', $username)) {
     $errores[] = "El nombre de usuario debe comenzar por una letra inglesa y solo puede contener letras inglesas y números.";
@@ -63,18 +68,22 @@ if ($password !== "" && $repeatPassword !== "" && $password !== $repeatPassword)
 // Email.
 if ($email === "") {
     $errores[] = "El email es obligatorio.";
-} elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+} else if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
     $errores[] = "El formato del email no es válido.";
 }
 
 // Sexo.
 if ($sexo === "") {
     $errores[] = "El sexo es obligatorio.";
+} else if (!ctype_digit($sexo)) {
+    $errores[] = "El sexo seleccionado no es válido.";
 }
 
+// Fecha de nacimiento.
 if ($fechaNacimiento === "") {
     $errores[] = "La fecha de nacimiento es obligatoria.";
 } else {
+
     $fecha = DateTime::createFromFormat('Y-m-d', $fechaNacimiento);
     $hoy = new DateTime();
 
@@ -87,12 +96,156 @@ if ($fechaNacimiento === "") {
     }
 }
 
-if (empty($errores)) {
-
+// País.
+if ($pais === "") {
+    $errores[] = "El país es obligatorio.";
 }
 
+// =====================================================
+// INSERTAR EL USUARIO EN LA BASE DE DATOS
+// =====================================================
+
+if (empty($errores)) {
+
+    $conn = null;
+
+    try {
+
+        // Abrir conexión.
+        $conn = OpenConnection();
+
+        // -------------------------------------------------
+        // Comprobar si el nombre de usuario ya existe.
+        // -------------------------------------------------
+
+        $sql = "SELECT IdUsuario FROM Usuarios WHERE NomUsuario = ?";
+
+        $consulta = $conn->prepare($sql);
+        $consulta->bind_param("s", $username);
+        $consulta->execute();
+        $consulta->store_result();
+
+        if ($consulta->num_rows > 0) {
+            $errores[] = "El nombre de usuario ya está registrado.";
+        }
+
+        $consulta->close();
+
+        // -------------------------------------------------
+        // Comprobar si el email ya existe.
+        // -------------------------------------------------
+
+        if (empty($errores)) {
+
+            $sql = "SELECT IdUsuario FROM Usuarios WHERE Email = ?";
+
+            $consulta = $conn->prepare($sql);
+            $consulta->bind_param("s", $email);
+            $consulta->execute();
+            $consulta->store_result();
+
+            if ($consulta->num_rows > 0) {
+                $errores[] = "El email ya está registrado.";
+            }
+
+            $consulta->close();
+        }
+
+// -------------------------------------------------
+// Comprobar que el país seleccionado existe.
+// -------------------------------------------------
+
+if (empty($errores)) {
+
+    $idPais = filter_var($pais, FILTER_VALIDATE_INT);
+
+    if ($idPais === false || $idPais <= 0) {
+
+        $errores[] = "El país seleccionado no es válido.";
+
+    } else {
+
+        $sql = "SELECT IdPais FROM Paises WHERE IdPais = ?";
+
+        $consulta = $conn->prepare($sql);
+        $consulta->bind_param("i", $idPais);
+        $consulta->execute();
+        $consulta->store_result();
+
+        if ($consulta->num_rows === 0) {
+            $errores[] = "El país seleccionado no existe.";
+        }
+
+        $consulta->close();
+    }
+}
+
+        // -------------------------------------------------
+        // Insertar el usuario.
+        // -------------------------------------------------
+
+        if (empty($errores)) {
+
+            // Encriptar la contraseña.
+            $claveCifrada = password_hash(
+                $password,
+                PASSWORD_DEFAULT
+            );
+
+            $sexo = (int)$sexo;
+
+            // Por ahora no se guarda ninguna fotografía.
+            $foto = null;
+
+            $sql = "INSERT INTO Usuarios
+                    (NomUsuario, Clave, Email, Sexo, FNacimiento,
+                     Ciudad, Pais, Foto)
+                    VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
+
+            $insertar = $conn->prepare($sql);
+
+            $insertar->bind_param(
+                "sssissis",
+                $username,
+                $claveCifrada,
+                $email,
+                $sexo,
+                $fechaNacimiento,
+                $ciudad,
+                $idPais,
+                $foto
+            );
+
+            $insertar->execute();
+
+            $insertar->close();
+        }
+
+    } catch (mysqli_sql_exception $e) {
+
+        error_log("Error al registrar usuario: " . $e->getMessage());
+
+        $errores[] = "Ha ocurrido un error al guardar el usuario.";
+
+    } finally {
+
+        // Cerrar conexión.
+        if ($conn instanceof mysqli) {
+            $conn->close();
+        }
+    }
+}
+
+// =====================================================
+// FUNCIÓN PARA PROTEGER LOS DATOS MOSTRADOS
+// =====================================================
+
 function e($valor) {
-    return htmlspecialchars((string)$valor, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+    return htmlspecialchars(
+        (string)$valor,
+        ENT_QUOTES | ENT_SUBSTITUTE,
+        'UTF-8'
+    );
 }
 
 session_write_close();
@@ -121,45 +274,81 @@ session_write_close();
 
         <?php if (!empty($errores)): ?>
 
-             <div style="border: 2px solid red; padding: 15px; background-color: #ffe6e6; margin-bottom: 15px;">
-        <h3 style="color: red;">Se han encontrado errores durante el registro:</h3>
+            <div style="border: 2px solid red; padding: 15px; background-color: #ffe6e6; margin-bottom: 15px;">
 
-        <ul style="list-style: none; padding: 0; margin: 0;">
-            <?php foreach ($errores as $error): ?>
-                <li style="color: red; margin-bottom: 12px;">
-                    <?= e($error) ?>
-                </li>
-            <?php endforeach; ?>
-        </ul>
+                <h3 style="color: red;">
+                    Se han encontrado errores durante el registro:
+                </h3>
 
-        <p><a href="signUp.php">Volver al formulario de registro</a></p>
-    </div>
+                <ul style="list-style: none; padding: 0; margin: 0;">
+
+                    <?php foreach ($errores as $error): ?>
+
+                        <li style="color: red; margin-bottom: 12px;">
+                            <?= e($error) ?>
+                        </li>
+
+                    <?php endforeach; ?>
+
+                </ul>
+
+                <p>
+                    <a href="signUp.php">
+                        Volver al formulario de registro
+                    </a>
+                </p>
+
+            </div>
 
         <?php else: ?>
 
             <div class="exito-container"
                  style="border: 2px solid green; padding: 15px; background-color: #e6ffe6;">
 
-                <h3>Los datos se han recibido correctamente:</h3>
+                <h3>¡El usuario se ha registrado correctamente!</h3>
 
                 <ul>
-                    <li><strong>Nombre de usuario:</strong> <?= e($username) ?></li>
-                    <li><strong>Email:</strong> <?= e($email) ?></li>
-                    <li><strong>Sexo:</strong> <?= e($sexo) ?></li>
-                    <li><strong>Fecha de nacimiento:</strong> <?= e($fechaNacimiento) ?></li>
-                    <li><strong>Ciudad:</strong> <?= e($ciudad) ?></li>
-                    <li><strong>País:</strong> <?= e($pais) ?></li>
+                    <li>
+                        <strong>Nombre de usuario:</strong>
+                        <?= e($username) ?>
+                    </li>
+
+                    <li>
+                        <strong>Email:</strong>
+                        <?= e($email) ?>
+                    </li>
+
+                    <li>
+                        <strong>Sexo:</strong>
+                        <?= e($sexo) ?>
+                    </li>
+
+                    <li>
+                        <strong>Fecha de nacimiento:</strong>
+                        <?= e($fechaNacimiento) ?>
+                    </li>
+
+                    <li>
+                        <strong>Ciudad:</strong>
+                        <?= e($ciudad) ?>
+                    </li>
+
+                    <li>
+                        <strong>País:</strong>
+                        <?= e($pais) ?>
+                    </li>
                 </ul>
 
                 <p>
-                    <em>
-                        La inserción del usuario en la base de datos
-                        está pendiente de implementar.
-                    </em>
+                    <strong>
+                        Los datos se han guardado en la base de datos.
+                    </strong>
                 </p>
 
                 <p>
-                    <a href="index.php">Ir a la página principal</a>
+                    <a href="index.php">
+                        Ir a la página principal
+                    </a>
                 </p>
 
             </div>
