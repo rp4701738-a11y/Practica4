@@ -91,8 +91,8 @@ function ReadData()
                 <a href="verFotos.php?id=<?= $id ?>">
                     <img
                         src="<?= htmlspecialchars($row["FPrincipal"], ENT_QUOTES, "UTF-8") ?>"
+                        alt="<?= htmlspecialchars($row["Alternativo"] ?? "", ENT_QUOTES, "UTF-8") ?>"
                         width="250"
-                        
                     >
                 </a>
             <?php endif; ?>
@@ -178,7 +178,11 @@ function ReadData()
                 (isset($_SESSION["usuario"]) && strcasecmp((string)$_SESSION["usuario"], (string)$row["Usuario"]) === 0)
             ): ?>
                 <p>
-                    <a href="mensajesAnuncio.php?id=<?= $id ?>">Ver mensajes recibidos</a>
+                    <a href="mensajesAnuncio.php?id=<?= $id ?>">Ver mensajes recibidos</a> |
+                    <a href="modificarAnuncio.php?id=<?= $id ?>">Modificar anuncio</a> |
+                    <a href="eliminarAnuncio.php?id=<?= $id ?>">Eliminar anuncio</a> |
+                    <a href="anadirFoto.php?anuncio=<?= $id ?>">Añadir foto a anuncio</a> |
+                    <a href="verFotosPrivado.php?id=<?= $id ?>">Ver fotos</a>
                 </p>
             <?php endif; ?>
 
@@ -199,13 +203,51 @@ function ReadData()
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Detalles del anuncio</title>
+    <link rel="stylesheet" href="style/partePrivada.css">
+    <link rel="stylesheet" href="style/barraNav.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 
 <body>
 
-    <h1>Detalles del anuncio</h1>
+    <nav>
+        <ul>
+            <li>
+                <a href="index2.php" id="rgr">
+                    <span>Menú principal</span>
+                </a>
+            </li>
+            <li>
+                <a href="busqueda.php" id="rgr">
+                    <span><i class="fa-solid fa-magnifying-glass"></i> Búsqueda</span>
+                </a>
+            </li>
+            <li>
+                <a href="partePrivada.php" id="rgr">
+                    <span>Perfil (<?= obtenerSaludo() ?>)</span>
+                </a>
+            </li>
+            <li>
+                <a href="verAnuncio.php?salir=1" id="lgn">
+                    <span>Salir</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
 
-    <?php ReadData(); ?>
+    <?php mostrarBarraEstilos(); ?>
+
+    <main style="max-width: 800px; margin: 20px auto; padding: 15px;">
+        <h1>Detalles del anuncio</h1>
+
+        <?php ReadData(); ?>
+    </main>
+
+    <footer>
+        <br><br>
+        <hr size="1px" align="center" color="black">
+        <p>&copy; 2026. Aviso de copyright: Contenido de uso libre.</p>
+    </footer>
 
 </body>
 </html>
