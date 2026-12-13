@@ -138,10 +138,16 @@ session_write_close();
         </section>
     <?php else: ?>
         <section>
-            <form action="pregunta.php" method="GET" class="lo">
-                <input type="hidden" name="id" value="<?= (int)$anuncioActual['IdAnuncio'] ?>">
-                <button type="submit">Preguntar</button>
-            </form>
+            <?php if ($idUsuarioActual !== (int)$anuncioActual['IdPropietario']): ?>
+    <form action="pregunta.php" method="GET" class="lo">
+        <input type="hidden" name="id" value="<?= (int)$anuncioActual['IdAnuncio'] ?>">
+        <button type="submit">Preguntar</button>
+    </form>
+<?php else: ?>
+    <p style="color: gray; font-weight: bold;">
+        No puedes preguntar por tu propio anuncio.
+    </p>
+<?php endif; ?>
 
             <h2><?= htmlspecialchars((string)$anuncioActual['Titulo'], ENT_QUOTES, 'UTF-8') ?></h2>
 
