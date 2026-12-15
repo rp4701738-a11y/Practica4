@@ -174,9 +174,9 @@ function ReadData()
                     >
 
                     <p><strong>Fotografía principal</strong></p>
-                    <a href="eliminarFotoPrincipal.php?id=<?= (int)$anuncio['IdAnuncio'] ?>">
-            <button type="button">Eliminar foto</button>
-        </a>
+                    <a href="eliminarFoto.php?tipo=principal&id=<?= (int)$anuncio['IdAnuncio'] ?>">
+    <button type="button">Eliminar foto</button>
+</a>
                 </div>
 
             <?php endif; ?>
@@ -193,7 +193,9 @@ function ReadData()
                     <p>
                         <?= htmlspecialchars($foto["Titulo"] ?? "", ENT_QUOTES, "UTF-8") ?>
                     </p>
-                   <a href="eliminarFoto.php?id=<?= $foto['IdFoto'] ?>"><button>Eliminar foto</button></a>
+                   <a href="eliminarFoto.php?tipo=secundaria&id=<?= (int)$foto['IdFoto'] ?>">
+    <button type="button">Eliminar foto</button>
+</a>
                 </div>
             <?php endforeach; ?>
 
