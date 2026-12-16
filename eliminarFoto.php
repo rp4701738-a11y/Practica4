@@ -154,13 +154,13 @@ if ($stmtEliminar->affected_rows > 0) {
 
 $conn->close();
 
-echo '<p><a href="verFotos.php?id=' . $idAnuncio . '">Volver a las fotografías</a></p>';
+echo '<p><a href="verFotosPrivado.php?id=' . $idAnuncio . '">Volver a las fotografías</a></p>';
 exit;
 
     }
 
     if (isset($_POST["cancelar"])) {
-        header("Location: verFotos.php?id=" . $id);
+        header("Location: verFotosPrivado.php?id=" . $id);
         exit;
     }
 }

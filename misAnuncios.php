@@ -92,9 +92,9 @@ function ReadData()
             </p>
 
             <p>
-                <a href="verFotos.php?id=<?= (int)$anuncio['IdAnuncio'] ?>">
-                    Ver todas las fotografías del anuncio
-                </a>
+                <a href="verFotosPrivado.php?id=<?= (int)$anuncio['IdAnuncio'] ?>">
+    Ver todas las fotografías del anuncio
+</a>
             </p>
 
             <p>
