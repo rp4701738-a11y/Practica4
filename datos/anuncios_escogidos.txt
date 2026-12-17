@@ -1,0 +1,33 @@
+# Anuncios escogidos manualmente por expertos en el mercado inmobiliario.
+# Formato propio de bloques delimitados por [ANUNCIO] y [/ANUNCIO].
+# Campos: ID (IdAnuncio en BD), EXPERTO (nombre de la persona), COMENTARIO (razón de la selección).
+
+[ANUNCIO]
+ID: 1
+EXPERTO: Juan López
+COMENTARIO: Excelente ubicación céntrica en Alicante a cinco minutos de la playa y el tranvía, con una relación calidad-precio muy difícil de igualar.
+[/ANUNCIO]
+
+[ANUNCIO]
+ID: 2
+EXPERTO: María García
+COMENTARIO: Obra nueva de alta eficiencia energética junto a Ruzafa con piscina comunitaria; gran potencial de revalorización en Valencia.
+[/ANUNCIO]
+
+[ANUNCIO]
+ID: 6
+EXPERTO: Pedro Pérez
+COMENTARIO: Una oportunidad muy buscada en Le Marais con balcón exterior y suelos de parqué, ideal para quienes buscan encanto parisino.
+[/ANUNCIO]
+
+[ANUNCIO]
+ID: 7
+EXPERTO: Ana Martínez
+COMENTARIO: Vivienda espaciosa con jardín privado y garaje en una zona residencial tranquila de Lisboa, perfecta para familias.
+[/ANUNCIO]
+
+[ANUNCIO]
+ID: 9
+EXPERTO: Carlos Ruiz
+COMENTARIO: Ático dúplex único en Alicante con orientación sur, vistas despejadas al mar y terraza de 40 metros cuadrados.
+[/ANUNCIO]

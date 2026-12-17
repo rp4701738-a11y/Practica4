@@ -1,0 +1,37 @@
+[
+    {
+        "categoria": "Compra",
+        "importancia": "Baja",
+        "descripcion": "Haz una lista de deseos y necesidades de lo que necesitas para ser feliz en tu nueva vivienda."
+    },
+    {
+        "categoria": "Venta",
+        "importancia": "Baja",
+        "descripcion": "Si no tienes prisa por vender, primero fija un precio de venta alto y baja el precio poco a poco para maximizar tu beneficio."
+    },
+    {
+        "categoria": "Compra",
+        "importancia": "Media",
+        "descripcion": "Hazte un cuadro comparativo con todas las viviendas que has visitado para valorar luz, orientación, estado y gastos."
+    },
+    {
+        "categoria": "Venta",
+        "importancia": "Media",
+        "descripcion": "Limpia, repasa la pintura, solventa los desperfectos visibles y mejora el orden antes de realizar las fotografías del anuncio."
+    },
+    {
+        "categoria": "Compra",
+        "importancia": "Alta",
+        "descripcion": "Si compras una vivienda con tu pareja, con ella podrás cortar, con la hipoteca no: deja claros los porcentajes y condiciones por escrito."
+    },
+    {
+        "categoria": "Compra",
+        "importancia": "Alta",
+        "descripcion": "Revisa siempre la nota simple en el Registro de la Propiedad para comprobar que la vivienda está libre de cargas, embargos o deudas de comunidad."
+    },
+    {
+        "categoria": "Venta",
+        "importancia": "Alta",
+        "descripcion": "Prepara con antelación el certificado de eficiencia energética, la cédula de habitabilidad y las últimas facturas de suministros para agilizar la firma."
+    }
+]

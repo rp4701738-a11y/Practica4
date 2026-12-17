@@ -1,5 +1,6 @@
 <?php
 require_once "permitidos.php";
+require_once "portadaFicheros.php";
 
 // =====================================================
 // CERRAR SESIÓN
@@ -90,6 +91,7 @@ session_write_close();
     <link rel="stylesheet" href="style/barraNav.css">
     <link rel="stylesheet" href="style/index.css">
     <link rel="stylesheet" href="style/titulos.css">
+    <link rel="stylesheet" href="style/portadaDestacados.css">
 </head>
 
 <body>
@@ -283,6 +285,8 @@ session_write_close();
         </label>
 
         <br><br>
+
+        <?php mostrarSeccionDestacadosPortada(); ?>
 
         <h2>Últimos anuncios publicados</h2>
 

@@ -3,6 +3,7 @@ require_once "permitidos.php";
 require_once "conexion.php";
 require_once "selectPaises.php";
 require_once "validacionUsuario.php";
+require_once "gestionFotos.php";
 
 protegerRuta();
 
@@ -68,6 +69,9 @@ try {
     }
 }
 
+$tieneFotoPersonalizada = tieneFotoPerfilPersonalizada($datosFormulario['fotoActual']);
+$rutaFotoMostrar = obtenerRutaFotoPerfilMostrar($datosFormulario['fotoActual']);
+
 $actionFormulario = "respuestaMisDatos.php";
 $textoBoton = "Guardar cambios";
 $modoFormulario = "modificar";
@@ -86,6 +90,35 @@ session_write_close();
     <style>
         .error-msg { color: red; font-size: 0.9em; display: none; margin-left: 10px; }
         .input-error { border: 2px solid red; background-color: #ffe6e6; }
+        #signIn {
+            position: static;
+            left: auto;
+            bottom: auto;
+            transform: none;
+            margin: 30px auto;
+            width: min(92%, 720px);
+            padding: 20px;
+            box-sizing: border-box;
+        }
+        #signIn input[type="text"],
+        #signIn input[type="password"],
+        #signIn select {
+            max-width: 100%;
+        }
+        @media all and (width < 1078px) {
+            #signIn {
+                transform: none;
+                left: auto;
+            }
+        }
+        .preview-perfil {
+            width: 130px;
+            height: 130px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 2px solid #4b5563;
+            margin-top: 6px;
+        }
     </style>
 </head>
 <body>
@@ -112,14 +145,12 @@ session_write_close();
         <?php if ($errorBD !== ""): ?>
             <p style="color: red; font-weight: bold;"><?= htmlspecialchars($errorBD, ENT_QUOTES, 'UTF-8') ?></p>
         <?php else: ?>
-            <?php if ($datosFormulario['fotoActual'] !== ''): ?>
-                <p>
-                    <strong>Foto de perfil actual:</strong><br>
-                    <img src="<?= htmlspecialchars($datosFormulario['fotoActual'], ENT_QUOTES, 'UTF-8') ?>"
-                         alt="Foto de perfil de <?= htmlspecialchars($datosFormulario['username'], ENT_QUOTES, 'UTF-8') ?>"
-                         width="120" height="120" style="object-fit: cover; border-radius: 6px; margin-top: 6px;">
-                </p>
-            <?php endif; ?>
+            <p>
+                <strong><?= $tieneFotoPersonalizada ? 'Foto de perfil actual:' : 'Foto de perfil (icono por defecto):' ?></strong><br>
+                <img class="preview-perfil"
+                     src="<?= htmlspecialchars($rutaFotoMostrar, ENT_QUOTES, 'UTF-8') ?>"
+                     alt="<?= $tieneFotoPersonalizada ? 'Foto de perfil de ' . htmlspecialchars($datosFormulario['username'], ENT_QUOTES, 'UTF-8') : 'Icono de usuario por defecto' ?>">
+            </p>
 
             <?php include "formUsuario.php"; ?>
         <?php endif; ?>

@@ -1,5 +1,6 @@
 <?php
 require_once "conexion.php";
+require_once "gestionFotos.php";
 
 function ReadData()
 {
@@ -63,15 +64,14 @@ function ReadData()
 
             <p><strong>Fotografía del usuario:</strong></p>
 
-            <?php if (!empty($row["Foto"])): ?>
-                <img
-                    src="<?= htmlspecialchars($row["Foto"], ENT_QUOTES, "UTF-8") ?>"
-                    width="200"
-                    alt="Foto del usuario"
-                >
-            <?php else: ?>
-                <p>El usuario no tiene fotografía.</p>
-            <?php endif; ?>
+            <?php $fotoPerfilMostrar = obtenerRutaFotoPerfilMostrar($row["Foto"] ?? null); ?>
+            <img
+                src="<?= htmlspecialchars($fotoPerfilMostrar, ENT_QUOTES, "UTF-8") ?>"
+                width="160"
+                height="160"
+                style="object-fit: cover; border-radius: 50%;"
+                alt="<?= tieneFotoPerfilPersonalizada($row["Foto"] ?? null) ? 'Foto de perfil de ' . htmlspecialchars($row["NomUsuario"], ENT_QUOTES, "UTF-8") : 'Icono de usuario por defecto' ?>"
+            >
 
         </section>
 

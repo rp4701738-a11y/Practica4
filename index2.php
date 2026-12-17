@@ -1,5 +1,6 @@
 <?php
 require_once "permitidos.php";
+require_once "portadaFicheros.php";
 protegerRuta();
 session_write_close();
 ?>
@@ -13,6 +14,7 @@ session_write_close();
     <link rel="stylesheet" href="style/index2.css">
     <link rel="stylesheet" href="style/sectionP.css">
     <link rel="stylesheet" href="style/barraNav.css">
+    <link rel="stylesheet" href="style/portadaDestacados.css">
 </head>
 <body>
     <h3>URL: https://buscasa.gt.tc/index2.php</h3>
@@ -37,6 +39,8 @@ session_write_close();
             <u>Cambiar vista normal/impresión</u>
         </label>
         <br><br>
+        <?php mostrarSeccionDestacadosPortada(); ?>
+
         <h2>Últimos anuncios publicados</h2>
         <hr size="1px" align="left" color="black">
         <br><br>

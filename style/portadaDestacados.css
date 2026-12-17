@@ -1,0 +1,197 @@
+/* Estilos para las secciones "Anuncio del día" y "Consejo de compra/venta" */
+.destacados-portada {
+    clear: both;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin: 25px 0 30px 0;
+    align-items: stretch;
+}
+
+.destacados-portada .tarjeta-destacada {
+    flex: 1 1 320px;
+    max-width: 560px;
+    box-sizing: border-box;
+    border: 3px groove #2d5a53;
+    background-color: #e9f5f3;
+    color: #111827;
+    padding: 18px;
+    border-radius: 6px;
+    width: auto;
+    height: auto;
+    position: static;
+    float: none;
+    margin: 0;
+    text-align: left;
+}
+
+.destacados-portada .tarjeta-destacada h2 {
+    margin: 0 0 12px 0;
+    color: #0b4f6c;
+    font-size: 1.25em;
+    border-bottom: 1px solid #9ec4be;
+    padding-bottom: 6px;
+}
+
+.destacados-portada .tarjeta-destacada p {
+    color: #1f2937;
+    text-align: left;
+    margin: 8px 0;
+    font-family: "Georgia", serif;
+}
+
+.destacados-portada .anuncio-destacado-contenido {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    align-items: flex-start;
+}
+
+.destacados-portada .anuncio-destacado-img {
+    width: 190px;
+    max-width: 100%;
+    height: 140px;
+    object-fit: cover;
+    border-radius: 4px;
+    border: 1px solid #9ec4be;
+    display: block;
+}
+
+.destacados-portada .anuncio-destacado-info {
+    flex: 1 1 200px;
+}
+
+.destacados-portada .anuncio-destacado-titulo {
+    font-size: 1.05em;
+    font-weight: bold;
+    margin: 0 0 6px 0;
+}
+
+.destacados-portada .anuncio-destacado-titulo a {
+    color: #064e7a;
+    text-decoration: none;
+}
+
+.destacados-portada .anuncio-destacado-titulo a:hover {
+    text-decoration: underline;
+}
+
+.destacados-portada .anuncio-destacado-precio {
+    font-weight: bold;
+    color: #0b6e4f;
+}
+
+.destacados-portada .anuncio-destacado-cita {
+    margin-top: 12px;
+    padding: 10px 12px;
+    background-color: #ffffff;
+    border-left: 4px solid #0b6e4f;
+    font-style: italic;
+    color: #1f2937;
+}
+
+.destacados-portada .consejo-etiquetas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.destacados-portada .badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 0.85em;
+    font-weight: bold;
+    font-family: "Arial", sans-serif;
+}
+
+.destacados-portada .badge-categoria {
+    background-color: #dbeafe;
+    color: #1e40af;
+    border: 1px solid #93c5fd;
+}
+
+.destacados-portada .badge-imp-baja {
+    background-color: #dcfce7;
+    color: #166534;
+    border: 1px solid #86efac;
+}
+
+.destacados-portada .badge-imp-media {
+    background-color: #fef3c7;
+    color: #92400e;
+    border: 1px solid #fcd34d;
+}
+
+.destacados-portada .badge-imp-alta {
+    background-color: #fee2e2;
+    color: #991b1b;
+    border: 1px solid #fca5a5;
+}
+
+.destacados-portada .consejo-descripcion {
+    font-size: 1.05em;
+    line-height: 1.5;
+    background-color: #ffffff;
+    border-left: 4px solid #0b4f6c;
+    padding: 12px;
+}
+
+.destacados-portada .destacado-vacio {
+    font-style: italic;
+    color: #4b5563;
+}
+
+/* Adaptación al modo oscuro */
+body:has(#osc:checked) .destacados-portada .tarjeta-destacada {
+    background-color: #262626;
+    border-color: #6b7280;
+    color: #f3f4f6;
+}
+
+body:has(#osc:checked) .destacados-portada .tarjeta-destacada h2,
+body:has(#osc:checked) .destacados-portada .anuncio-destacado-titulo a {
+    color: #7dd3fc;
+}
+
+body:has(#osc:checked) .destacados-portada .tarjeta-destacada p,
+body:has(#osc:checked) .destacados-portada .destacado-vacio {
+    color: #f3f4f6;
+}
+
+body:has(#osc:checked) .destacados-portada .anuncio-destacado-precio {
+    color: #6ee7b7;
+}
+
+body:has(#osc:checked) .destacados-portada .anuncio-destacado-cita,
+body:has(#osc:checked) .destacados-portada .consejo-descripcion {
+    background-color: #171717;
+    color: #f3f4f6;
+}
+
+/* Adaptación a la vista de impresión */
+body:has(#print-toggle:checked) .destacados-portada {
+    display: block;
+}
+
+body:has(#print-toggle:checked) .destacados-portada .tarjeta-destacada {
+    max-width: 100%;
+    background-color: #ffffff;
+    border: 1pt solid #000000;
+    margin-bottom: 12pt;
+    page-break-inside: avoid;
+    break-inside: avoid;
+}
+
+body:has(#print-toggle:checked) .destacados-portada h2,
+body:has(#print-toggle:checked) .destacados-portada p,
+body:has(#print-toggle:checked) .destacados-portada a,
+body:has(#print-toggle:checked) .destacados-portada .anuncio-destacado-cita,
+body:has(#print-toggle:checked) .destacados-portada .consejo-descripcion,
+body:has(#print-toggle:checked) .destacados-portada .badge {
+    color: #000000;
+    background-color: transparent;
+    border-color: #000000;
+    font-family: serif;
+}
