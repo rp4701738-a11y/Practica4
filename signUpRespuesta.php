@@ -22,13 +22,15 @@ $fechaNacimiento = trim($_POST["fechaNacimiento"] ?? "");
 $ciudad = trim($_POST["ciudad"] ?? "");
 $pais = trim($_POST["pais"] ?? "");
 
-$foto = $_FILES["fotoFile"] ?? null;
+$archivoFoto = $_FILES["fotoFile"] ?? null;
+
+$errores = [];
+$foto = null;
+$rutaArchivoGuardado = null;
 
 // =====================================================
 // VALIDAR LOS DATOS
 // =====================================================
-
-$errores = [];
 
 // Nombre de usuario.
 if ($username === "") {
@@ -61,7 +63,11 @@ if ($repeatPassword === "") {
     $errores[] = "Debe repetir la contraseña.";
 }
 
-if ($password !== "" && $repeatPassword !== "" && $password !== $repeatPassword) {
+if (
+    $password !== "" &&
+    $repeatPassword !== "" &&
+    $password !== $repeatPassword
+) {
     $errores[] = "Las contraseñas no coinciden.";
 }
 
@@ -75,7 +81,7 @@ if ($email === "") {
 // Sexo.
 if ($sexo === "") {
     $errores[] = "El sexo es obligatorio.";
-} else if (!ctype_digit($sexo)) {
+} else if (!in_array($sexo, ["0", "1", "2"], true)) {
     $errores[] = "El sexo seleccionado no es válido.";
 }
 
@@ -83,7 +89,6 @@ if ($sexo === "") {
 if ($fechaNacimiento === "") {
     $errores[] = "La fecha de nacimiento es obligatoria.";
 } else {
-
     $fecha = DateTime::createFromFormat('Y-m-d', $fechaNacimiento);
     $hoy = new DateTime();
 
@@ -101,21 +106,28 @@ if ($pais === "") {
     $errores[] = "El país es obligatorio.";
 }
 
+// Comprobar errores de subida.
+if (
+    $archivoFoto !== null &&
+    $archivoFoto["error"] !== UPLOAD_ERR_NO_FILE &&
+    $archivoFoto["error"] !== UPLOAD_ERR_OK
+) {
+    $errores[] = "Se ha producido un error al subir la fotografía.";
+}
+
 // =====================================================
 // INSERTAR EL USUARIO EN LA BASE DE DATOS
 // =====================================================
 
+$conn = null;
+
 if (empty($errores)) {
-
-    $conn = null;
-
     try {
-
         // Abrir conexión.
         $conn = OpenConnection();
 
         // -------------------------------------------------
-        // Comprobar si el nombre de usuario ya existe.
+        // Comprobar que el nombre de usuario no existe.
         // -------------------------------------------------
 
         $sql = "SELECT IdUsuario FROM Usuarios WHERE NomUsuario = ?";
@@ -132,11 +144,10 @@ if (empty($errores)) {
         $consulta->close();
 
         // -------------------------------------------------
-        // Comprobar si el email ya existe.
+        // Comprobar que el email no existe.
         // -------------------------------------------------
 
         if (empty($errores)) {
-
             $sql = "SELECT IdUsuario FROM Usuarios WHERE Email = ?";
 
             $consulta = $conn->prepare($sql);
@@ -151,51 +162,102 @@ if (empty($errores)) {
             $consulta->close();
         }
 
-// -------------------------------------------------
-// Comprobar que el país seleccionado existe.
-// -------------------------------------------------
+        // -------------------------------------------------
+        // Comprobar que el país existe.
+        // -------------------------------------------------
 
-if (empty($errores)) {
+        if (empty($errores)) {
+            $idPais = filter_var($pais, FILTER_VALIDATE_INT);
 
-    $idPais = filter_var($pais, FILTER_VALIDATE_INT);
+            if ($idPais === false || $idPais <= 0) {
+                $errores[] = "El país seleccionado no es válido.";
+            } else {
+                $sql = "SELECT IdPais FROM Paises WHERE IdPais = ?";
 
-    if ($idPais === false || $idPais <= 0) {
+                $consulta = $conn->prepare($sql);
+                $consulta->bind_param("i", $idPais);
+                $consulta->execute();
+                $consulta->store_result();
 
-        $errores[] = "El país seleccionado no es válido.";
+                if ($consulta->num_rows === 0) {
+                    $errores[] = "El país seleccionado no existe.";
+                }
 
-    } else {
-
-        $sql = "SELECT IdPais FROM Paises WHERE IdPais = ?";
-
-        $consulta = $conn->prepare($sql);
-        $consulta->bind_param("i", $idPais);
-        $consulta->execute();
-        $consulta->store_result();
-
-        if ($consulta->num_rows === 0) {
-            $errores[] = "El país seleccionado no existe.";
+                $consulta->close();
+            }
         }
 
-        $consulta->close();
-    }
-}
+        // -------------------------------------------------
+        // Guardar la fotografía.
+        // -------------------------------------------------
+
+        if (
+            empty($errores) &&
+            $archivoFoto !== null &&
+            $archivoFoto["error"] === UPLOAD_ERR_OK
+        ) {
+            // Tamaño máximo: 5 MB.
+            if ($archivoFoto["size"] > 5 * 1024 * 1024) {
+                $errores[] = "La fotografía no puede superar los 5 MB.";
+            } else {
+                // Comprobar el tipo real del archivo.
+                $finfo = new finfo(FILEINFO_MIME_TYPE);
+                $tipo = $finfo->file($archivoFoto["tmp_name"]);
+
+                $extensiones = [
+                    "image/jpeg" => "jpg",
+                    "image/png"  => "png",
+                    "image/webp" => "webp"
+                ];
+
+                if (!isset($extensiones[$tipo])) {
+                    $errores[] = "La fotografía debe ser JPG, PNG o WEBP.";
+                } else {
+                    // Carpeta de destino.
+                    $carpeta = __DIR__ . "/uploads/anuncios/";
+
+                    if (
+                        !is_dir($carpeta) &&
+                        !mkdir($carpeta, 0755, true)
+                    ) {
+                        $errores[] = "No se ha podido crear la carpeta de fotografías.";
+                    } else if (!is_writable($carpeta)) {
+                        $errores[] = "La carpeta de fotografías no tiene permisos de escritura.";
+                    } else {
+                        // Nombre único para evitar sobrescribir imágenes.
+                        $nombreArchivo = bin2hex(random_bytes(16))
+                            . "." . $extensiones[$tipo];
+
+                        $destino = $carpeta . $nombreArchivo;
+
+                        if (
+                            move_uploaded_file(
+                                $archivoFoto["tmp_name"],
+                                $destino
+                            )
+                        ) {
+                            $foto = "uploads/anuncios/" . $nombreArchivo;
+                            $rutaArchivoGuardado = $destino;
+                        } else {
+                            $errores[] = "No se ha podido guardar la fotografía.";
+                        }
+                    }
+                }
+            }
+        }
 
         // -------------------------------------------------
         // Insertar el usuario.
         // -------------------------------------------------
 
         if (empty($errores)) {
-
-            // Encriptar la contraseña.
+            // Encriptar contraseña.
             $claveCifrada = password_hash(
                 $password,
                 PASSWORD_DEFAULT
             );
 
             $sexo = (int)$sexo;
-
-            // Por ahora no se guarda ninguna fotografía.
-            $foto = null;
 
             $sql = "INSERT INTO Usuarios
                     (NomUsuario, Clave, Email, Sexo, FNacimiento,
@@ -217,19 +279,23 @@ if (empty($errores)) {
             );
 
             $insertar->execute();
-
             $insertar->close();
         }
 
-    } catch (mysqli_sql_exception $e) {
-
+    } catch (Throwable $e) {
         error_log("Error al registrar usuario: " . $e->getMessage());
 
         $errores[] = "Ha ocurrido un error al guardar el usuario.";
 
-    } finally {
+        // Si falló el registro, borrar la foto que se había subido.
+        if (
+            $rutaArchivoGuardado !== null &&
+            file_exists($rutaArchivoGuardado)
+        ) {
+            unlink($rutaArchivoGuardado);
+        }
 
-        // Cerrar conexión.
+    } finally {
         if ($conn instanceof mysqli) {
             $conn->close();
         }
@@ -336,6 +402,17 @@ session_write_close();
                     <li>
                         <strong>País:</strong>
                         <?= e($pais) ?>
+                    </li>
+
+                    <li>
+                        <strong>Fotografía:</strong>
+                        <?php if ($foto !== null): ?>
+                            <a href="<?= e($foto) ?>" target="_blank">
+                                Ver fotografía
+                            </a>
+                        <?php else: ?>
+                            No se ha seleccionado fotografía.
+                        <?php endif; ?>
                     </li>
                 </ul>
 

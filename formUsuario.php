@@ -55,14 +55,25 @@ $valPais = (string)($datosFormulario['pais'] ?? '');
     <br><br>
 
     <label for="sexo">
-        Sexo:
-        <select id="sexo" name="sexo">
-            <option value="">-- Selecciona una opción --</option>
-            <option value="Hombre" <?= (strcasecmp($valSexo, 'Hombre') === 0 || $valSexo === '0') ? 'selected' : '' ?>>Hombre</option>
-            <option value="Mujer" <?= (strcasecmp($valSexo, 'Mujer') === 0 || $valSexo === '1') ? 'selected' : '' ?>>Mujer</option>
-            <option value="Otro" <?= (strcasecmp($valSexo, 'Otro') === 0 || $valSexo === '2') ? 'selected' : '' ?>>Otro</option>
-        </select>
-    </label>
+    Sexo:
+    <select id="sexo" name="sexo">
+        <option value="">-- Selecciona una opción --</option>
+
+        <option value="0" <?= ($valSexo === '0' || strcasecmp($valSexo, 'Hombre') === 0) ? 'selected' : '' ?>>
+            Hombre
+        </option>
+
+        <option value="1" <?= ($valSexo === '1' || strcasecmp($valSexo, 'Mujer') === 0) ? 'selected' : '' ?>>
+            Mujer
+        </option>
+
+        <option value="2" <?= ($valSexo === '2' || strcasecmp($valSexo, 'Otro') === 0) ? 'selected' : '' ?>>
+            Otro
+        </option>
+    </select>
+</label>
+
+<span id="err-sexo" class="error-msg"></span>
     <span id="err-sexo" class="error-msg"></span>
 
     <br><br>

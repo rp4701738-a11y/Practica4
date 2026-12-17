@@ -237,10 +237,16 @@ try {
                     } else {
 
                         // ==========================================
-                        // 6. RECUPERAR TODAS LAS RUTAS DE FOTOGRAFÍAS
+                        // RECUPERAR TODAS LAS RUTAS DE FOTOGRAFÍAS
                         // ==========================================
 
                         $rutasFotos = [];
+
+                        // NUEVO: recuperar fotografía de perfil
+                        if (!empty($usuarioBD['Foto'])) {
+                            $rutasFotos[] = $usuarioBD['Foto'];
+                        }
+
 
                         // Recuperar fotografías principales
                         $sqlPrincipal = "SELECT A.FPrincipal
@@ -297,12 +303,13 @@ try {
                         $resSecundarias->close();
                         $stmtFotos->close();
 
+
                         // Evitar procesar dos veces la misma fotografía
                         $rutasFotos = array_unique($rutasFotos);
 
 
                         // ==========================================
-                        // 7. ELIMINAR CUENTA Y DATOS ASOCIADOS
+                        // 6. ELIMINAR CUENTA Y DATOS ASOCIADOS
                         // ==========================================
 
                         $conn->begin_transaction();
@@ -328,7 +335,7 @@ try {
 
                             if ($filasEliminadas > 0) {
 
-                                // Confirmar eliminación en MySQL
+                                // Confirmar eliminación en MySQL.
                                 // ON DELETE CASCADE elimina anuncios,
                                 // fotos, mensajes y solicitudes.
 
@@ -341,7 +348,7 @@ try {
 
 
                                 // ==========================================
-                                // 8. ELIMINAR FOTOGRAFÍAS DE UPLOADS
+                                // 7. ELIMINAR FOTOGRAFÍAS DE UPLOADS
                                 // ==========================================
 
                                 $directorioUploads = realpath(
@@ -370,8 +377,7 @@ try {
                                         // sigue siendo utilizada en la BD.
                                         //
                                         // También se comprueba Usuarios.Foto
-                                        // para proteger fotografías compartidas
-                                        // con otros perfiles.
+                                        // para proteger fotografías compartidas.
 
                                         $sqlUso = "SELECT
 
@@ -451,7 +457,7 @@ try {
 
 
                                 // ==========================================
-                                // 9. CERRAR LA SESIÓN DEL USUARIO
+                                // 8. CERRAR LA SESIÓN DEL USUARIO
                                 // ==========================================
 
                                 $_SESSION = [];
@@ -660,7 +666,7 @@ if (!$borradoRealizado) {
                     </li>
 
                     <li>
-                        <?= (int)$totalFotos ?> fotografía(s).
+                        <?= (int)$totalFotos ?> fotografía(s) de anuncios.
                     </li>
 
                     <li>
@@ -673,9 +679,10 @@ if (!$borradoRealizado) {
                 </ul>
 
                 <p>
-                    También se han eliminado mediante unlink()
-                    los archivos físicos de las fotografías ubicadas
-                    en uploads que no estaban siendo utilizadas
+                    También se ha intentado eliminar mediante unlink()
+                    la fotografía de perfil y los archivos físicos
+                    de las fotografías de los anuncios ubicados en uploads,
+                    siempre que no estuvieran siendo utilizados
                     por otros registros.
                 </p>
 

@@ -1,6 +1,7 @@
 
 <?php
 require_once "conexion.php";
+require_once "permitidos.php";
 
 mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
 
@@ -151,19 +152,29 @@ if ($anuncio && !empty($anuncio["FPrincipal"])) {
 
     <!-- Navegación pública -->
     <nav>
+
         <ul>
+
             <li>
-                <a href="index.php">
+                <a href="index2.php" id="rgr">
                     <span>Menú principal</span>
                 </a>
             </li>
 
             <li>
-                <a href="iniciarSesion.php">
-                    <span>Iniciar sesión</span>
+                <a href="partePrivada.php" id="rgr">
+                    <span>Perfil (<?= e(obtenerSaludo()) ?>)</span>
                 </a>
             </li>
+
+            <li>
+                <a href="anadirFoto.php?salir=1" id="lgn">
+                    <span>Salir</span>
+                </a>
+            </li>
+
         </ul>
+
     </nav>
 
     <?php if (!empty($error)): ?>
